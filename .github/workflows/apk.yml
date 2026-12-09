@@ -28,10 +28,13 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
-      - name: Cari file APK
-        run: find bandgame/android -name "*.apk"
+      - name: Kumpulkan APK
+        run: |
+          mkdir -p hasil
+          find bandgame/android -name "*.apk" -exec cp {} hasil/ \;
+          ls -la hasil
       - uses: actions/upload-artifact@v4
         with:
           name: BandGame-apk
-          path: bandgame/android/**/*.apk
-          if-no-files-found: errorw
+          path: hasil
+          if-no-files-found: error
